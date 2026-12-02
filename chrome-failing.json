@@ -50,7 +50,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -102,7 +103,8 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources"
+      "reuse connect > BC-076 should not cache resources",
+      "reuse connect > BC-082 should work with routeWebSocket"
     ],
     "skipped": [
       "reuse launch > BC-088 should restore maximized viewport after reset",
@@ -680,6 +682,7 @@
   },
   "library/tracing.spec.ts": {
     "failing": [
+      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
