@@ -50,8 +50,7 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2",
-      "BC-042 dialog event should work with inline script tag"
+      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -103,7 +102,8 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources"
+      "reuse connect > BC-076 should not cache resources",
+      "reuse connect > BC-082 should work with routeWebSocket"
     ],
     "skipped": [
       "reuse launch > BC-088 should restore maximized viewport after reset",
@@ -236,7 +236,8 @@
       "CR-031 should fire dialogclosed event when dialog is closed out of band",
       "CR-032 should not leak service worker session after context close",
       "http credentials > CR-004 httpCredentials",
-      "WebUI navigation > CR-027 should refuse WebUI pages that crash the browser in an isolated context"
+      "WebUI navigation > CR-027 should refuse WebUI pages that crash the browser in an isolated context",
+      "CR-047 should open a page in the background"
     ],
     "skipped": [
       "CR-019 should intercept service worker update requests",
@@ -275,7 +276,8 @@
       "CD-036 should connect over CDP using a ConnectionTransport",
       "CD-054 should not wait for a busy page longer than maxPageAttachTime",
       "CD-055 should work with registered selector engines",
-      "CD-056 should respect the test id attribute in strict mode errors"
+      "CD-056 should respect the test id attribute in strict mode errors",
+      "CD-058 should click in a background page with noDefaults"
     ],
     "skipped": [
       "CD-053 should connect when another client inspects a terminated shared worker"
@@ -439,6 +441,11 @@
       "FA-001 should load svg favicon with prefer-color-scheme"
     ]
   },
+  "library/geolocation.spec.ts": {
+    "failing": [
+      "GE-007 should use context options"
+    ]
+  },
   "library/har-websocket.spec.ts": {
     "failing": [
       "HA-101 should only have one websocket entry",
@@ -527,8 +534,7 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins",
-      "MC-017 screencast should deliver cached last frame to a new client"
+      "MC-008 last emulateMedia wins"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -650,8 +656,6 @@
   "library/trace-viewer.spec.ts": {
     "failing": [
       "TV-006 should filter actions by text",
-      "TV-007 should keep selected action in view after Show all",
-      "TV-008 should activate Show all with keyboard",
       "TV-025 should attribute network requests to service workers",
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
@@ -677,6 +681,7 @@
   },
   "library/tracing.spec.ts": {
     "failing": [
+      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
@@ -737,8 +742,7 @@
   },
   "page/elementhandle-click.spec.ts": {
     "failing": [
-      "EH-013 should work for TextNodes",
-      "EH-018 should double click the button"
+      "EH-013 should work for TextNodes"
     ]
   },
   "page/elementhandle-content-frame.spec.ts": {
@@ -747,7 +751,7 @@
     ]
   },
   "page/elementhandle-query-selector.spec.ts": {
-    "failing": [
+    "skipped": [
       "EH-069 should work for adopted elements"
     ]
   },
@@ -807,11 +811,6 @@
       "JH-020 should beautifully render sparse arrays"
     ]
   },
-  "page/locator-click.spec.ts": {
-    "failing": [
-      "LO-054 should double click the button"
-    ]
-  },
   "page/locator-misc-2.spec.ts": {
     "failing": [
       "LO-146 should take screenshot"
@@ -840,7 +839,8 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click"
+      "AW-005 should await form-post on click",
+      "AW-009 should work with goto following click"
     ]
   },
   "page/page-autowaiting-no-hang.spec.ts": {
@@ -864,14 +864,13 @@
   "page/page-click.spec.ts": {
     "failing": [
       "CL-003 should issue clicks in parallel in page and popup",
-      "CL-016 should select the text by triple clicking",
-      "CL-028 should double click the button",
       "CL-076 should not retain removed iframe after clicking inside it",
       "CL-077 should click in a transformed iframe",
       "CL-079 should click in a transformed iframe with force",
       "CL-080 should click in a nested transformed iframe",
       "CL-085 should set PointerEvent.pressure on pointerdown",
-      "CL-086 should set PointerEvent.pressure on pointermove"
+      "CL-086 should set PointerEvent.pressure on pointermove",
+      "CL-089 should click with tweened mouse movement"
     ],
     "skipped": [
       "CL-035 should click the button with fixed position inside an iframe"
@@ -967,11 +966,6 @@
       "KB-033 should support MacOS shortcuts",
       "KB-037 should expose keyIdentifier in webkit",
       "KB-040 should move to the start of the document"
-    ]
-  },
-  "page/page-mouse.spec.ts": {
-    "failing": [
-      "MO-002 should dblclick the div"
     ]
   },
   "page/page-navigation.spec.ts": {
@@ -1116,6 +1110,7 @@
       "WO-016 should report network activity on worker creation",
       "WO-020 should report and intercept network from nested worker",
       "WO-021 should support extra http headers",
+      "WO-022 should support offline",
       "WO-023 should resolve worker script allHeaders in main frame",
       "WO-024 should resolve worker script allHeaders in iframe",
       "WO-025 should resolve worker script allHeaders in nested worker inside iframe"

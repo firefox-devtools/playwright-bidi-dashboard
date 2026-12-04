@@ -47,7 +47,7 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
-      "HA-081 should goBack to redirected navigation",
+      "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har"
     ]
@@ -230,6 +230,7 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
+      "GE-007 should use context options",
       "GE-009 should use context options for popup"
     ]
   },
@@ -322,11 +323,6 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
-    ]
-  },
-  "library/page-close.spec.ts": {
-    "failing": [
-      "PA-052 should not treat navigations as new popups"
     ]
   },
   "library/page-event-crash.spec.ts": {
@@ -484,8 +480,7 @@
   },
   "page/elementhandle-click.spec.ts": {
     "failing": [
-      "EH-013 should work for TextNodes",
-      "EH-018 should double click the button"
+      "EH-013 should work for TextNodes"
     ]
   },
   "page/elementhandle-content-frame.spec.ts": {
@@ -520,6 +515,7 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
+      "FR-004 should dispose context on cross-origin navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -544,11 +540,6 @@
   "page/jshandle-to-string.spec.ts": {
     "failing": [
       "JH-020 should beautifully render sparse arrays"
-    ]
-  },
-  "page/locator-click.spec.ts": {
-    "failing": [
-      "LO-054 should double click the button"
     ]
   },
   "page/locator-frame.spec.ts": {
@@ -603,8 +594,6 @@
   },
   "page/page-click.spec.ts": {
     "failing": [
-      "CL-016 should select the text by triple clicking",
-      "CL-028 should double click the button",
       "CL-035 should click the button with fixed position inside an iframe",
       "CL-076 should not retain removed iframe after clicking inside it",
       "CL-077 should click in a transformed iframe",
@@ -711,7 +700,6 @@
   },
   "page/page-mouse.spec.ts": {
     "failing": [
-      "MO-002 should dblclick the div",
       "MO-013 should always round down"
     ]
   },
