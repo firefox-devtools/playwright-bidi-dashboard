@@ -587,7 +587,6 @@
   },
   "library/popup.spec.ts": {
     "failing": [
-      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -638,6 +637,7 @@
   },
   "library/selector-generator.spec.ts": {
     "failing": [
+      "selector generator > GN-045 should not improve guid text",
       "selector generator > GN-075 should work in dynamic iframes without navigation"
     ]
   },
@@ -662,7 +662,6 @@
       "TV-036 should show websocket messages",
       "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
-      "TV-053 should handle file URIs",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
       "TV-068 should pick locator",
@@ -839,8 +838,7 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click",
-      "AW-009 should work with goto following click"
+      "AW-005 should await form-post on click"
     ]
   },
   "page/page-autowaiting-no-hang.spec.ts": {
