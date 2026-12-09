@@ -369,6 +369,7 @@ export const suiteNames = [
   "library/emulation-coop.spec.ts",
   "library/unit/http-server.spec.ts",
   "library/events/listener-errors.spec.ts",
+  "library/unit/serialized-fs.spec.ts",
 ];
 
 export const disabledSuites = [
