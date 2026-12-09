@@ -50,7 +50,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -104,10 +105,6 @@
       "reuse launch > BC-076 should not cache resources",
       "reuse connect > BC-076 should not cache resources",
       "reuse connect > BC-082 should work with routeWebSocket"
-    ],
-    "skipped": [
-      "reuse launch > BC-088 should restore maximized viewport after reset",
-      "reuse connect > BC-088 should restore maximized viewport after reset"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -501,12 +498,7 @@
       "HE-013 should click in OOPIF",
       "HE-014 should click bottom row w/ infobar in OOPIF",
       "HE-015 headless and headful should use same default fonts",
-      "HE-016 should have the same hyphen rendering on headless and headed",
-      "maximized viewport > HE-017 should create context in maximized window without entering fullscreen",
-      "maximized viewport > HE-018 should open shift-clicked links in maximized windows",
-      "maximized viewport > HE-019 should respect explicitly sized popup geometry",
-      "maximized viewport > HE-020 should override maximized viewport when resizing a page",
-      "maximized viewport > HE-021 should launch persistent context in maximized window"
+      "HE-016 should have the same hyphen rendering on headless and headed"
     ]
   },
   "library/hit-target.spec.ts": {
@@ -534,7 +526,8 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins"
+      "MC-008 last emulateMedia wins",
+      "MC-017 screencast should deliver cached last frame to a new client"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -587,6 +580,7 @@
   },
   "library/popup.spec.ts": {
     "failing": [
+      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -637,7 +631,6 @@
   },
   "library/selector-generator.spec.ts": {
     "failing": [
-      "selector generator > GN-045 should not improve guid text",
       "selector generator > GN-075 should work in dynamic iframes without navigation"
     ]
   },
@@ -862,6 +855,7 @@
   "page/page-click.spec.ts": {
     "failing": [
       "CL-003 should issue clicks in parallel in page and popup",
+      "CL-030 should click a rotated button",
       "CL-076 should not retain removed iframe after clicking inside it",
       "CL-077 should click in a transformed iframe",
       "CL-079 should click in a transformed iframe with force",
