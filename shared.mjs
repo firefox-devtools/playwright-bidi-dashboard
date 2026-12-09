@@ -394,7 +394,6 @@ export const labels = {
   P1: {
     color: "#f00",
     suites: [
-      "library/browsercontext-csp.spec.ts",
       "library/browsercontext-set-extra-http-headers.spec.ts",
       "library/download.spec.ts",
       "library/downloads-path.spec.ts",
@@ -426,6 +425,7 @@ export const labels = {
     color: "#0f0",
     suites: [
       "library/browsercontext-cookies-third-party.spec.ts",
+      "library/browsercontext-csp.spec.ts",
       "library/page-event-crash.spec.ts",
       "library/pdf.spec.ts",
       "library/tap.spec.ts",
