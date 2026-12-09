@@ -4,8 +4,8 @@ const { Readable } = require('stream');
 const { finished } = require('stream/promises');
 
 const repo = "microsoft/playwright";
-const workflow = "tests_bidi.yml";
-const workflowPath = ".github/workflows/tests_bidi.yml";
+const workflow = "daily-tests-bidi.yml";
+const workflowPath = ".github/workflows/daily-tests-bidi.yml";
 const csvArtifactName = "csv-report-moz-firefox-nightly";
 const jsonArtifactNames = {
   "firefox": "json-report-moz-firefox-nightly",
