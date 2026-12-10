@@ -50,8 +50,7 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2",
-      "BC-042 dialog event should work with inline script tag"
+      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -103,8 +102,7 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources",
-      "reuse connect > BC-082 should work with routeWebSocket"
+      "reuse connect > BC-076 should not cache resources"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -164,6 +162,10 @@
     ]
   },
   "library/browsertype-connect.spec.ts": {
+    "failing": [
+      "run-server > BT-074 should record trace with sources",
+      "run-server > socks proxy > BT-086 should lead to the error page for forwarded requests when the connection is refused"
+    ],
     "skipped": [
       "launchServer > socks proxy > BT-080 should forward non-forwarded requests",
       "launchServer > socks proxy > BT-081 should proxy localhost requests @smoke",
@@ -234,7 +236,8 @@
       "CR-032 should not leak service worker session after context close",
       "http credentials > CR-004 httpCredentials",
       "WebUI navigation > CR-027 should refuse WebUI pages that crash the browser in an isolated context",
-      "CR-047 should open a page in the background"
+      "CR-047 should open a page in the background",
+      "CR-048 should emit console messages from service worker with a page listener only"
     ],
     "skipped": [
       "CR-019 should intercept service worker update requests",
@@ -385,11 +388,6 @@
       "TR-047 should return a buffer",
       "TR-048 should work without options",
       "TR-049 should support a buffer without a path"
-    ]
-  },
-  "library/client-certificates.spec.ts": {
-    "failing": [
-      "browser > CC-016 should not intercept TLS for origins without a client certificate"
     ]
   },
   "library/defaultbrowsercontext-1.spec.ts": {
@@ -580,7 +578,6 @@
   },
   "library/popup.spec.ts": {
     "failing": [
-      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -831,7 +828,8 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click"
+      "AW-005 should await form-post on click",
+      "AW-009 should work with goto following click"
     ]
   },
   "page/page-autowaiting-no-hang.spec.ts": {

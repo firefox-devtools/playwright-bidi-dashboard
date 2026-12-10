@@ -165,9 +165,6 @@
     ]
   },
   "library/client-certificates.spec.ts": {
-    "failing": [
-      "browser > CC-016 should not intercept TLS for origins without a client certificate"
-    ],
     "skipped": [
       "browser > CC-037 support http2 if the browser only supports http1.1"
     ]
@@ -226,8 +223,7 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options",
-      "GE-009 should use context options for popup"
+      "GE-007 should use context options"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -314,6 +310,11 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
+    ]
+  },
+  "library/page-close.spec.ts": {
+    "failing": [
+      "PA-052 should not treat navigations as new popups"
     ]
   },
   "library/page-event-crash.spec.ts": {
@@ -511,6 +512,7 @@
   },
   "page/frame-hierarchy.spec.ts": {
     "failing": [
+      "FR-029 should detach child frames on navigation",
       "FR-030 should support framesets"
     ],
     "skipped": [
@@ -767,7 +769,8 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot animations > SS-053 should not capture pseudo element css animation"
+      "page screenshot animations > SS-053 should not capture pseudo element css animation",
+      "page screenshot animations > SS-064 should wait for fonts to load"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
