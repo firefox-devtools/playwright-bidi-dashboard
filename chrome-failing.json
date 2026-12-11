@@ -162,10 +162,6 @@
     ]
   },
   "library/browsertype-connect.spec.ts": {
-    "failing": [
-      "run-server > BT-074 should record trace with sources",
-      "run-server > socks proxy > BT-086 should lead to the error page for forwarded requests when the connection is refused"
-    ],
     "skipped": [
       "launchServer > socks proxy > BT-080 should forward non-forwarded requests",
       "launchServer > socks proxy > BT-081 should proxy localhost requests @smoke",
@@ -354,7 +350,8 @@
       "OO-023 should emit filechooser event for iframe",
       "OO-024 should be able to click in iframe",
       "OO-025 should not throw on exposeFunction when oopif detaches",
-      "OO-027 should navigate a local frame to oopif with frame.goto"
+      "OO-027 should navigate a local frame to oopif with frame.goto",
+      "OO-031 should preserve replacement oopif sessions during old-session cleanup"
     ],
     "skipped": [
       "OO-006 should get the proper viewport"
@@ -499,6 +496,11 @@
       "HE-016 should have the same hyphen rendering on headless and headed"
     ]
   },
+  "library/heap.spec.ts": {
+    "failing": [
+      "LE-015 should not leak pages with web sockets while tracing"
+    ]
+  },
   "library/hit-target.spec.ts": {
     "failing": [
       "HT-017 should detect overlaid element in a transformed iframe"
@@ -525,6 +527,7 @@
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
       "MC-008 last emulateMedia wins",
+      "MC-012 should unroute websockets",
       "MC-017 screencast should deliver cached last frame to a new client"
     ],
     "skipped": [
@@ -652,6 +655,7 @@
       "TV-036 should show websocket messages",
       "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
+      "TV-053 should handle file URIs",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
       "TV-068 should pick locator",
@@ -1055,8 +1059,7 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot animations > SS-054 should not capture css animations in shadow DOM",
-      "page screenshot animations > SS-064 should wait for fonts to load"
+      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"

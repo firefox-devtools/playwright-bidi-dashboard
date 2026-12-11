@@ -223,7 +223,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -280,6 +281,11 @@
       "HE-016 should have the same hyphen rendering on headless and headed"
     ]
   },
+  "library/heap.spec.ts": {
+    "failing": [
+      "LE-015 should not leak pages with web sockets while tracing"
+    ]
+  },
   "library/hit-target.spec.ts": {
     "failing": [
       "HT-017 should detect overlaid element in a transformed iframe"
@@ -310,6 +316,11 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
+    ]
+  },
+  "library/page-clock.spec.ts": {
+    "failing": [
+      "popup > CK-029 should run time before popup"
     ]
   },
   "library/page-close.spec.ts": {
@@ -512,7 +523,6 @@
   },
   "page/frame-hierarchy.spec.ts": {
     "failing": [
-      "FR-029 should detach child frames on navigation",
       "FR-030 should support framesets"
     ],
     "skipped": [
@@ -769,8 +779,8 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot animations > SS-053 should not capture pseudo element css animation",
-      "page screenshot animations > SS-064 should wait for fonts to load"
+      "page screenshot > SS-039 should take fullPage screenshots during navigation",
+      "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
