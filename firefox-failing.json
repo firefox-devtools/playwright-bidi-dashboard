@@ -318,16 +318,6 @@
       "CK-056 clock should be realtime"
     ]
   },
-  "library/page-clock.spec.ts": {
-    "failing": [
-      "popup > CK-029 should run time before popup"
-    ]
-  },
-  "library/page-close.spec.ts": {
-    "failing": [
-      "PA-052 should not treat navigations as new popups"
-    ]
-  },
   "library/page-event-crash.spec.ts": {
     "failing": [
       "ER-014 should emit crash event when page crashes",
@@ -340,7 +330,6 @@
   },
   "library/pdf.spec.ts": {
     "skipped": [
-      "PD-001 should be able to save file",
       "PD-002 should be able to generate outline"
     ]
   },
@@ -779,7 +768,6 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot > SS-039 should take fullPage screenshots during navigation",
       "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
