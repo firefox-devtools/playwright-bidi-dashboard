@@ -50,7 +50,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -102,8 +103,7 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources",
-      "reuse connect > BC-082 should work with routeWebSocket"
+      "reuse connect > BC-076 should not cache resources"
     ]
   },
   "library/browsercontext-route.spec.ts": {

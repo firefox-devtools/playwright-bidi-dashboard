@@ -47,7 +47,6 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
-      "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har"
     ]
