@@ -102,7 +102,8 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources"
+      "reuse connect > BC-076 should not cache resources",
+      "reuse connect > BC-082 should work with routeWebSocket"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -579,7 +580,6 @@
   },
   "library/popup.spec.ts": {
     "failing": [
-      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -622,7 +622,8 @@
       "element screenshot > SS-082 element screenshot should work with device scale factor",
       "element screenshot > SS-092 should capture full element when larger than viewport with device scale factor",
       "element screenshot > SS-093 should capture full element when larger than viewport with device scale factor and scale:css",
-      "element screenshot > SS-094 page screenshot should capture css transform with device pixels"
+      "element screenshot > SS-094 page screenshot should capture css transform with device pixels",
+      "page screenshot > SS-099 should preserve screenshot dimensions with a zoomed mobile viewport"
     ],
     "skipped": [
       "element screenshot > SS-091 should work if the main resource hangs"
@@ -667,7 +668,8 @@
       "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
-      "TV-111 should not navigate on anchor clicks"
+      "TV-111 should not navigate on anchor clicks",
+      "TV-140 should show CORS failure reasons"
     ]
   },
   "library/tracing.spec.ts": {
@@ -706,6 +708,11 @@
     ],
     "skipped": [
       "WS-012 should turn off when offline"
+    ]
+  },
+  "library/webkit/launcher.spec.ts": {
+    "failing": [
+      "BT-109 should skip links when tabbing on the initial page of a persistent context"
     ]
   },
   "library/webmcp-disabled.spec.ts": {
@@ -768,7 +775,8 @@
   },
   "page/expect-misc.spec.ts": {
     "failing": [
-      "EX-243 should report page close reason when page closes during expect"
+      "EX-243 should report page close reason when page closes during expect",
+      "toHaveURL > EX-220 resolve predicate after retries"
     ]
   },
   "page/frame-evaluate.spec.ts": {

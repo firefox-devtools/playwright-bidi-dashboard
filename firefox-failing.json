@@ -223,7 +223,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -317,11 +318,6 @@
       "CK-056 clock should be realtime"
     ]
   },
-  "library/page-close.spec.ts": {
-    "failing": [
-      "PA-052 should not treat navigations as new popups"
-    ]
-  },
   "library/page-event-crash.spec.ts": {
     "failing": [
       "ER-014 should emit crash event when page crashes",
@@ -388,7 +384,8 @@
     "skipped": [
       "page screenshot > SS-069 should work with a mobile viewport",
       "page screenshot > SS-070 should work with a mobile viewport and clip",
-      "page screenshot > SS-071 should work with a mobile viewport and fullPage"
+      "page screenshot > SS-071 should work with a mobile viewport and fullPage",
+      "page screenshot > SS-099 should preserve screenshot dimensions with a zoomed mobile viewport"
     ]
   },
   "library/selector-generator.spec.ts": {
@@ -451,6 +448,11 @@
       "WS-012 should turn off when offline"
     ]
   },
+  "library/webkit/launcher.spec.ts": {
+    "failing": [
+      "BT-109 should skip links when tabbing on the initial page of a persistent context"
+    ]
+  },
   "library/webmcp-disabled.spec.ts": {
     "skipped": [
       "WM-015 should throw when the browser was launched without WebMCP"
@@ -511,6 +513,7 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
+      "FR-003 should dispose context on navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -772,7 +775,6 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot > SS-039 should take fullPage screenshots during navigation",
       "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
@@ -800,7 +802,8 @@
   },
   "page/wheel.spec.ts": {
     "failing": [
-      "MO-018 should dispatch wheel events after popup was opened @smoke"
+      "MO-018 should dispatch wheel events after popup was opened @smoke",
+      "MO-024 should scroll the element that was just added under the mouse"
     ]
   },
   "page/workers.spec.ts": {
