@@ -3,9 +3,9 @@ const AdmZip = require("adm-zip");
 const { Readable } = require('stream');
 const { finished } = require('stream/promises');
 
-const repo = "microsoft/playwright";
-const workflow = "daily-tests-bidi.yml";
-const workflowPath = ".github/workflows/daily-tests-bidi.yml";
+const repo = "hbenl/playwright";
+const workflow = "daily-sync-and-test-bidi.yml";
+const workflowPath = ".github/workflows/daily-sync-and-test-bidi.yml";
 const csvArtifactName = "csv-report-moz-firefox-nightly";
 const jsonArtifactNames = {
   "firefox": "json-report-moz-firefox-nightly",
