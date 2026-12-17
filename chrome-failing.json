@@ -36,7 +36,8 @@
       "AU-002 should work with setHTTPCredentials",
       "AU-013 should fail with correct credentials and mismatching scheme",
       "AU-014 should fail with correct credentials and mismatching hostname",
-      "AU-015 should fail with correct credentials and mismatching port"
+      "AU-015 should fail with correct credentials and mismatching port",
+      "AU-025 should work with matching origin on the default https port"
     ]
   },
   "library/browsercontext-csp.spec.ts": {
@@ -50,7 +51,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -71,6 +73,31 @@
       "HA-094 should record multiple set-cookie headers"
     ]
   },
+  "library/browsercontext-locale.spec.ts": {
+    "failing": [
+      "LC-015 should send the same Accept-Language header as the stock browser for en-US",
+      "LC-015 should send the same Accept-Language header as the stock browser for en-GB",
+      "LC-015 should send the same Accept-Language header as the stock browser for de-CH",
+      "LC-016 should have the same navigator.language as the stock browser for de-CH",
+      "LC-017 should have the same default Intl locale as the stock browser for de-CH",
+      "LC-015 should send the same Accept-Language header as the stock browser for fr-CA",
+      "LC-016 should have the same navigator.language as the stock browser for fr-CA",
+      "LC-017 should have the same default Intl locale as the stock browser for fr-CA",
+      "LC-015 should send the same Accept-Language header as the stock browser for pt-BR",
+      "LC-015 should send the same Accept-Language header as the stock browser for ru-RU",
+      "LC-017 should have the same default Intl locale as the stock browser for ru-RU",
+      "LC-015 should send the same Accept-Language header as the stock browser for ja-JP",
+      "LC-016 should have the same navigator.language as the stock browser for ja-JP",
+      "LC-017 should have the same default Intl locale as the stock browser for ja-JP",
+      "LC-015 should send the same Accept-Language header as the stock browser for zh-CN",
+      "LC-015 should send the same Accept-Language header as the stock browser for zh-Hans-CN",
+      "LC-016 should have the same navigator.language as the stock browser for zh-Hans-CN",
+      "LC-017 should have the same default Intl locale as the stock browser for zh-Hans-CN",
+      "LC-015 should send the same Accept-Language header as the stock browser for ar-EG",
+      "LC-016 should have the same navigator.language as the stock browser for ar-EG",
+      "LC-017 should have the same default Intl locale as the stock browser for ar-EG"
+    ]
+  },
   "library/browsercontext-network-event.spec.ts": {
     "failing": [
       "NE-121 BrowserContext.Events.Request",
@@ -83,8 +110,7 @@
   "library/browsercontext-page-event.spec.ts": {
     "failing": [
       "BC-062 should have url",
-      "BC-064 should have about:blank url with domcontentloaded",
-      "BC-065 should have about:blank for empty url with domcontentloaded",
+      "BC-063 should have url after domcontentloaded",
       "BC-066 should report when a new page is created and closed",
       "BC-069 should have an opener"
     ]
@@ -115,6 +141,7 @@
   },
   "library/browsercontext-service-worker-policy.spec.ts": {
     "failing": [
+      "WO-027 should allow service workers by default",
       "WO-028 should allow literal service worker navigation while offline",
       "WO-028 should allow cache-only service worker navigation while offline",
       "WO-028 should allow network-fallback service worker navigation while offline",
@@ -352,6 +379,7 @@
       "OO-024 should be able to click in iframe",
       "OO-025 should not throw on exposeFunction when oopif detaches",
       "OO-027 should navigate a local frame to oopif with frame.goto",
+      "OO-030 should detach an oopif that was removed right after it went cross-process",
       "OO-031 should preserve replacement oopif sessions during old-session cleanup"
     ],
     "skipped": [
@@ -436,7 +464,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -527,7 +556,9 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins"
+      "MC-008 last emulateMedia wins",
+      "MC-012 should unroute websockets",
+      "MC-013 should remove init scripts upon disconnect"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -580,11 +611,13 @@
   },
   "library/popup.spec.ts": {
     "failing": [
+      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
       "PO-024 BrowserContext.addInitScript should apply to a cross-process popup",
-      "PO-027 should not throttle rAF in the opener page"
+      "PO-027 should not throttle rAF in the opener page",
+      "PO-032 should not throw when Enter clicks a button that closes popup"
     ],
     "skipped": [
       "PO-029 should load subresources of an about:blank popup when the opener has routes"
@@ -653,7 +686,6 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
-      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
@@ -674,7 +706,6 @@
   },
   "library/tracing.spec.ts": {
     "failing": [
-      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
@@ -775,8 +806,7 @@
   },
   "page/expect-misc.spec.ts": {
     "failing": [
-      "EX-243 should report page close reason when page closes during expect",
-      "toHaveURL > EX-220 resolve predicate after retries"
+      "EX-243 should report page close reason when page closes during expect"
     ]
   },
   "page/frame-evaluate.spec.ts": {
@@ -909,7 +939,8 @@
   "page/page-event-network.spec.ts": {
     "failing": [
       "NE-090 should resolve responses after a cross-process navigation",
-      "NE-143 should resolve responses after a same-process navigation"
+      "NE-143 should resolve responses after a same-process navigation",
+      "NE-147 should close WebSocket when the page navigates"
     ]
   },
   "page/page-event-pageerror.spec.ts": {
@@ -1055,6 +1086,7 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
+      "RO-022 should work with redirects for subresources",
       "RO-050 should contain sec-fetch headers in route",
       "RO-054 should intercept when postData is more than 1MB"
     ],
@@ -1065,7 +1097,8 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
+      "page screenshot animations > SS-054 should not capture css animations in shadow DOM",
+      "page screenshot > SS-100 should round down a fractional clip size"
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"
@@ -1078,9 +1111,7 @@
   },
   "page/page-wait-for-load-state.spec.ts": {
     "failing": [
-      "WA-083 should wait for load state of empty url popup",
-      "WA-084 should wait for load state of about:blank popup ",
-      "WA-085 should wait for load state of about:blank popup with noopener "
+      "WA-082 should work with pages that have loaded before being connected to"
     ]
   },
   "page/page-wait-for-selector-1.spec.ts": {

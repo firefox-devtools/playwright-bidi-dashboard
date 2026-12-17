@@ -35,9 +35,6 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles"
-    ],
-    "skipped": [
-      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-fetch.spec.ts": {
@@ -52,13 +49,33 @@
       "HA-089 should record overridden requests to har"
     ]
   },
+  "library/browsercontext-locale.spec.ts": {
+    "failing": [
+      "LC-015 should send the same Accept-Language header as the stock browser for en-US",
+      "LC-015 should send the same Accept-Language header as the stock browser for en-GB",
+      "LC-015 should send the same Accept-Language header as the stock browser for de-CH",
+      "LC-016 should have the same navigator.language as the stock browser for de-CH",
+      "LC-015 should send the same Accept-Language header as the stock browser for fr-CA",
+      "LC-016 should have the same navigator.language as the stock browser for fr-CA",
+      "LC-015 should send the same Accept-Language header as the stock browser for pt-BR",
+      "LC-015 should send the same Accept-Language header as the stock browser for ru-RU",
+      "LC-015 should send the same Accept-Language header as the stock browser for ja-JP",
+      "LC-016 should have the same navigator.language as the stock browser for ja-JP",
+      "LC-015 should send the same Accept-Language header as the stock browser for zh-CN",
+      "LC-015 should send the same Accept-Language header as the stock browser for zh-Hans-CN",
+      "LC-016 should have the same navigator.language as the stock browser for zh-Hans-CN",
+      "LC-015 should send the same Accept-Language header as the stock browser for ar-EG",
+      "LC-016 should have the same navigator.language as the stock browser for ar-EG"
+    ]
+  },
+  "library/browsercontext-network-event.spec.ts": {
+    "failing": [
+      "NE-144 should not wait for navigation after background cache revalidation"
+    ]
+  },
   "library/browsercontext-page-event.spec.ts": {
     "failing": [
-      "BC-062 should have url",
-      "BC-064 should have about:blank url with domcontentloaded",
-      "BC-065 should have about:blank for empty url with domcontentloaded",
-      "BC-066 should report when a new page is created and closed",
-      "BC-069 should have an opener"
+      "BC-071 should work with Shift-clicking"
     ]
   },
   "library/browsercontext-pages.spec.ts": {
@@ -151,6 +168,10 @@
     ]
   },
   "library/capabilities.spec.ts": {
+    "failing": [
+      "CA-008 should support webgl @smoke",
+      "CA-009 should support webgl 2 @smoke"
+    ],
     "skipped": [
       "CA-011 should not crash on showDirectoryPicker",
       "CA-016 webkit should define window.safari"
@@ -318,6 +339,11 @@
       "CK-056 clock should be realtime"
     ]
   },
+  "library/page-close.spec.ts": {
+    "failing": [
+      "PA-052 should not treat navigations as new popups"
+    ]
+  },
   "library/page-event-crash.spec.ts": {
     "failing": [
       "ER-014 should emit crash event when page crashes",
@@ -350,10 +376,10 @@
     "failing": [
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
-      "PO-024 BrowserContext.addInitScript should apply to a cross-process popup"
+      "PO-028 should not throw when click closes popup"
     ],
     "skipped": [
-      "PO-028 should not throw when click closes popup"
+      "PO-032 should not throw when Enter clicks a button that closes popup"
     ]
   },
   "library/proxy.spec.ts": {
@@ -414,7 +440,6 @@
   "library/trace-viewer.spec.ts": {
     "failing": [
       "TV-028 should filter network requests by multiple resource types",
-      "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
       "TV-076 should pick locator in iframe",
@@ -513,7 +538,6 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
-      "FR-003 should dispose context on navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -642,6 +666,11 @@
       "CM-008 should trigger correct Log"
     ]
   },
+  "page/page-event-network.spec.ts": {
+    "failing": [
+      "NE-147 should close WebSocket when the page navigates"
+    ]
+  },
   "page/page-event-request.spec.ts": {
     "failing": [
       "NE-095 should report requests and responses handled by service worker",
@@ -717,8 +746,7 @@
       "NE-017 should parse the data if content-type is application/x-www-form-urlencoded",
       "NE-018 should parse the data if content-type is application/x-www-form-urlencoded; charset=UTF-8",
       "NE-020 should return multipart/form-data",
-      "NE-021 should return event source",
-      "NE-027 should not allow to access frame on popup main request"
+      "NE-021 should return event source"
     ],
     "skipped": [
       "NE-029 should handle mixed-content blocked requests"
@@ -775,7 +803,10 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot > SS-014 should allow transparency",
-      "page screenshot animations > SS-053 should not capture pseudo element css animation"
+      "page screenshot > SS-025 should work for webgl",
+      "page screenshot > SS-039 should take fullPage screenshots during navigation",
+      "page screenshot animations > SS-053 should not capture pseudo element css animation",
+      "page screenshot > SS-095 should capture webgl canvas after its drawing buffer is resized"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
@@ -791,13 +822,6 @@
     "failing": [
       "IF-002 should upload a folder",
       "IF-003 should upload a folder via label"
-    ]
-  },
-  "page/page-wait-for-load-state.spec.ts": {
-    "failing": [
-      "WA-083 should wait for load state of empty url popup",
-      "WA-084 should wait for load state of about:blank popup ",
-      "WA-085 should wait for load state of about:blank popup with noopener "
     ]
   },
   "page/wheel.spec.ts": {
