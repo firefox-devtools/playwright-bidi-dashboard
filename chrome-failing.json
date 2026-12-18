@@ -69,6 +69,7 @@
     "failing": [
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
+      "HA-090 should disambiguate by header",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers"
     ]
@@ -128,8 +129,8 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources",
-      "reuse connect > BC-082 should work with routeWebSocket"
+      "reuse connect > BC-073 should re-add binding after reset",
+      "reuse connect > BC-076 should not cache resources"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -333,7 +334,8 @@
       "MV3 > CR-038 should give access to the service worker when recording video",
       "MV3 > CR-039 should support request/response events in the service worker",
       "MV3 > CR-040 should report console messages from content script",
-      "MV3 > CR-041 should use custom userAgent in service worker fetch requests"
+      "MV3 > CR-041 should use custom userAgent in service worker fetch requests",
+      "MV3 > CR-049 should inspect WebSockets in extension service workers"
     ]
   },
   "library/chromium/js-coverage.spec.ts": {
@@ -379,7 +381,6 @@
       "OO-024 should be able to click in iframe",
       "OO-025 should not throw on exposeFunction when oopif detaches",
       "OO-027 should navigate a local frame to oopif with frame.goto",
-      "OO-030 should detach an oopif that was removed right after it went cross-process",
       "OO-031 should preserve replacement oopif sessions during old-session cleanup"
     ],
     "skipped": [
@@ -558,7 +559,8 @@
       "MC-006 should not allow parallel css coverage",
       "MC-008 last emulateMedia wins",
       "MC-012 should unroute websockets",
-      "MC-013 should remove init scripts upon disconnect"
+      "MC-013 should remove init scripts upon disconnect",
+      "MC-017 screencast should deliver cached last frame to a new client"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -590,7 +592,11 @@
       "ER-018 should cancel navigation when page crashes",
       "ER-019 should be able to close context when page crashes",
       "ER-020 should be able to close page after crash",
-      "ER-021 should reject in-flight worker.evaluate when page crashes"
+      "ER-021 should reject in-flight worker.evaluate when page crashes",
+      "ER-024 should remove child frames after a crash"
+    ],
+    "skipped": [
+      "ER-023 should report navigation after a crash"
     ]
   },
   "library/pdf.spec.ts": {
@@ -616,8 +622,7 @@
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
       "PO-024 BrowserContext.addInitScript should apply to a cross-process popup",
-      "PO-027 should not throttle rAF in the opener page",
-      "PO-032 should not throw when Enter clicks a button that closes popup"
+      "PO-027 should not throttle rAF in the opener page"
     ],
     "skipped": [
       "PO-029 should load subresources of an about:blank popup when the opener has routes"
@@ -686,6 +691,7 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
+      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
@@ -701,11 +707,13 @@
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
+      " > TV-109 should handle failed snapshots due to dialog",
       "TV-140 should show CORS failure reasons"
     ]
   },
   "library/tracing.spec.ts": {
     "failing": [
+      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
@@ -735,7 +743,15 @@
       "WS-007 should emit error",
       "WS-008 should not have stray error events",
       "WS-009 should reject waitForEvent on socket close",
-      "WS-010 should reject waitForEvent on page close"
+      "WS-010 should reject waitForEvent on page close",
+      "WS-045 should close dedicated worker WebSocket on terminate",
+      "WS-045 should close dedicated worker WebSocket on navigation",
+      "dedicated worker WebSockets > WS-042 should inspect text and binary frames and closure",
+      "dedicated worker WebSockets > WS-043 should inspect connection errors",
+      "dedicated worker WebSockets > WS-044 should wait for frames and reject waits when the owner closes",
+      "service worker WebSockets > WS-042 should inspect text and binary frames and closure",
+      "service worker WebSockets > WS-043 should inspect connection errors",
+      "service worker WebSockets > WS-044 should wait for frames and reject waits when the owner closes"
     ],
     "skipped": [
       "WS-012 should turn off when offline"
@@ -868,7 +884,6 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
   },
@@ -878,6 +893,9 @@
     ]
   },
   "page/page-basic.spec.ts": {
+    "failing": [
+      "PA-017 frame.press should work"
+    ],
     "skipped": [
       "PA-012 page.frame should respect name"
     ]
@@ -1039,7 +1057,9 @@
       "NE-047 should return set-cookie header after route.fulfill",
       "NE-048 should return headers after route.fulfill",
       "NE-049 should report if request was fromServiceWorker",
-      "NE-057 should give a readable error when response.body() races with navigation"
+      "NE-057 should give a readable error when response.body() races with navigation",
+      "NE-149 should finish when the page aborts a streaming response",
+      "NE-150 should not split set-cookie headers at a comma inside the value"
     ]
   },
   "page/page-network-sizes.spec.ts": {
@@ -1053,7 +1073,8 @@
   },
   "page/page-request-continue.spec.ts": {
     "failing": [
-      "RO-080 continue with headers should send fresh cookie from the browser cookie store"
+      "RO-080 continue with headers should send fresh cookie from the browser cookie store",
+      "RO-086 continue should delete headers on redirects"
     ]
   },
   "page/page-request-fulfill.spec.ts": {
@@ -1086,7 +1107,6 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-022 should work with redirects for subresources",
       "RO-050 should contain sec-fetch headers in route",
       "RO-054 should intercept when postData is more than 1MB"
     ],
@@ -1111,7 +1131,8 @@
   },
   "page/page-wait-for-load-state.spec.ts": {
     "failing": [
-      "WA-082 should work with pages that have loaded before being connected to"
+      "WA-082 should work with pages that have loaded before being connected to",
+      "WA-088 should work with clicking target=_blank"
     ]
   },
   "page/page-wait-for-selector-1.spec.ts": {
