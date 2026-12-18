@@ -30,7 +30,11 @@ function processArtifacts() {
         if (!spec.tests[0].results[0]) {
           return;
         }
-        const result = spec.tests[0].results[0].status;
+        const expectedResult = spec.tests[0].expectedStatus;
+        let result = spec.tests[0].results[0].status;
+        if (expectedResult === 'failed' && result === 'failed') {
+          result = 'passed';
+        }
         if (!results[suite.title][specPath]) {
           results[suite.title][specPath] = {};
         }
