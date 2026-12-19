@@ -51,8 +51,7 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2",
-      "BC-042 dialog event should work with inline script tag"
+      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -69,34 +68,9 @@
     "failing": [
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
-      "HA-090 should disambiguate by header",
       "HA-093 should record single set-cookie headers",
-      "HA-094 should record multiple set-cookie headers"
-    ]
-  },
-  "library/browsercontext-locale.spec.ts": {
-    "failing": [
-      "LC-015 should send the same Accept-Language header as the stock browser for en-US",
-      "LC-015 should send the same Accept-Language header as the stock browser for en-GB",
-      "LC-015 should send the same Accept-Language header as the stock browser for de-CH",
-      "LC-016 should have the same navigator.language as the stock browser for de-CH",
-      "LC-017 should have the same default Intl locale as the stock browser for de-CH",
-      "LC-015 should send the same Accept-Language header as the stock browser for fr-CA",
-      "LC-016 should have the same navigator.language as the stock browser for fr-CA",
-      "LC-017 should have the same default Intl locale as the stock browser for fr-CA",
-      "LC-015 should send the same Accept-Language header as the stock browser for pt-BR",
-      "LC-015 should send the same Accept-Language header as the stock browser for ru-RU",
-      "LC-017 should have the same default Intl locale as the stock browser for ru-RU",
-      "LC-015 should send the same Accept-Language header as the stock browser for ja-JP",
-      "LC-016 should have the same navigator.language as the stock browser for ja-JP",
-      "LC-017 should have the same default Intl locale as the stock browser for ja-JP",
-      "LC-015 should send the same Accept-Language header as the stock browser for zh-CN",
-      "LC-015 should send the same Accept-Language header as the stock browser for zh-Hans-CN",
-      "LC-016 should have the same navigator.language as the stock browser for zh-Hans-CN",
-      "LC-017 should have the same default Intl locale as the stock browser for zh-Hans-CN",
-      "LC-015 should send the same Accept-Language header as the stock browser for ar-EG",
-      "LC-016 should have the same navigator.language as the stock browser for ar-EG",
-      "LC-017 should have the same default Intl locale as the stock browser for ar-EG"
+      "HA-094 should record multiple set-cookie headers",
+      "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
   "library/browsercontext-network-event.spec.ts": {
@@ -130,7 +104,8 @@
     "failing": [
       "reuse launch > BC-076 should not cache resources",
       "reuse connect > BC-073 should re-add binding after reset",
-      "reuse connect > BC-076 should not cache resources"
+      "reuse connect > BC-076 should not cache resources",
+      "reuse connect > BC-082 should work with routeWebSocket"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -557,10 +532,7 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins",
-      "MC-012 should unroute websockets",
-      "MC-013 should remove init scripts upon disconnect",
-      "MC-017 screencast should deliver cached last frame to a new client"
+      "MC-008 last emulateMedia wins"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -617,7 +589,6 @@
   },
   "library/popup.spec.ts": {
     "failing": [
-      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -691,7 +662,6 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
-      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
@@ -702,18 +672,14 @@
       "TV-076 should pick locator in iframe",
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
-      "TV-089 canvas disabled title",
-      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
-      " > TV-109 should handle failed snapshots due to dialog",
       "TV-140 should show CORS failure reasons"
     ]
   },
   "library/tracing.spec.ts": {
     "failing": [
-      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
@@ -866,9 +832,7 @@
       "NE-108 should return correct postData buffer for utf-8 body",
       "NE-109 should return post data w/o content-type @smoke",
       "NE-110 should throw on invalid JSON in post data",
-      "NE-111 should return post data for PUT requests",
-      "NE-112 should get post data for file/blob",
-      "NE-113 should get post data for navigator.sendBeacon api calls"
+      "NE-111 should return post data for PUT requests"
     ]
   },
   "page/page-add-locator-handler.spec.ts": {
@@ -884,7 +848,7 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-009 should work with goto following click"
+      "AW-005 should await form-post on click"
     ]
   },
   "page/page-autowaiting-no-hang.spec.ts": {
@@ -893,9 +857,6 @@
     ]
   },
   "page/page-basic.spec.ts": {
-    "failing": [
-      "PA-017 frame.press should work"
-    ],
     "skipped": [
       "PA-012 page.frame should respect name"
     ]
@@ -964,13 +925,15 @@
   "page/page-event-pageerror.spec.ts": {
     "failing": [
       "ER-007 should handle object",
-      "ER-008 should handle window"
+      "ER-008 should handle window",
+      "ER-025 should capture ten frames for cross-origin errors"
     ]
   },
   "page/page-event-request.spec.ts": {
     "failing": [
       "NE-095 should report requests and responses handled by service worker",
       "NE-096 should report requests and responses handled by service worker with routing",
+      "NE-097 should report navigation requests and responses handled by service worker",
       "NE-098 should report navigation requests and responses handled by service worker with routing",
       "NE-100 should fire requestfailed when intercepting race",
       "NE-103 should fail 204 navigation request"
@@ -1054,7 +1017,6 @@
       "NE-043 should report all headers",
       "NE-044 should report multiple set-cookie headers",
       "NE-045 should behave the same way for headers and allHeaders",
-      "NE-047 should return set-cookie header after route.fulfill",
       "NE-048 should return headers after route.fulfill",
       "NE-049 should report if request was fromServiceWorker",
       "NE-057 should give a readable error when response.body() races with navigation",
@@ -1074,6 +1036,7 @@
   "page/page-request-continue.spec.ts": {
     "failing": [
       "RO-080 continue with headers should send fresh cookie from the browser cookie store",
+      "RO-084 continue should drop content-length on redirects",
       "RO-086 continue should delete headers on redirects"
     ]
   },
@@ -1082,8 +1045,7 @@
       "RO-101 should allow mocking binary responses",
       "RO-102 should allow mocking svg with charset",
       "RO-111 should fulfill with multiple set-cookie",
-      "RO-112 should fulfill with fetch response that has multiple set-cookie",
-      "RO-113 headerValue should return set-cookie from intercepted response"
+      "RO-112 should fulfill with fetch response that has multiple set-cookie"
     ]
   },
   "page/page-request-gc.spec.ts": {
@@ -1107,7 +1069,7 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-050 should contain sec-fetch headers in route",
+      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1116,8 +1078,8 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot > SS-014 should allow transparency",
       "page screenshot animations > SS-054 should not capture css animations in shadow DOM",
+      "page screenshot animations > SS-064 should wait for fonts to load",
       "page screenshot > SS-100 should round down a fractional clip size"
     ],
     "skipped": [
