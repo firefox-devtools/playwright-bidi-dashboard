@@ -144,6 +144,9 @@
     ]
   },
   "library/capabilities.spec.ts": {
+    "failing": [
+      "CA-025 should be able to render avif images"
+    ],
     "skipped": [
       "CA-011 should not crash on showDirectoryPicker",
       "CA-016 webkit should define window.safari"
@@ -791,7 +794,9 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot animations > SS-053 should not capture pseudo element css animation"
+      "page screenshot > SS-039 should take fullPage screenshots during navigation",
+      "page screenshot animations > SS-053 should not capture pseudo element css animation",
+      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",

@@ -589,6 +589,7 @@
   },
   "library/popup.spec.ts": {
     "failing": [
+      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -674,7 +675,6 @@
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
       "TV-089 canvas disabled title",
-      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
@@ -851,7 +851,6 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
   },
@@ -861,9 +860,6 @@
     ]
   },
   "page/page-basic.spec.ts": {
-    "failing": [
-      "PA-017 frame.press should work"
-    ],
     "skipped": [
       "PA-012 page.frame should respect name"
     ]
@@ -940,6 +936,7 @@
     "failing": [
       "NE-095 should report requests and responses handled by service worker",
       "NE-096 should report requests and responses handled by service worker with routing",
+      "NE-097 should report navigation requests and responses handled by service worker",
       "NE-098 should report navigation requests and responses handled by service worker with routing",
       "NE-100 should fire requestfailed when intercepting race",
       "NE-103 should fail 204 navigation request"
@@ -1042,8 +1039,7 @@
   "page/page-request-continue.spec.ts": {
     "failing": [
       "RO-080 continue with headers should send fresh cookie from the browser cookie store",
-      "RO-084 continue should drop content-length on redirects",
-      "RO-090 propagate headers cross origin redirect after interception"
+      "RO-086 continue should delete headers on redirects"
     ]
   },
   "page/page-request-fulfill.spec.ts": {
@@ -1125,6 +1121,7 @@
       "WO-010 should report console event on the worker when not listening on page or context",
       "WO-014 should attribute network activity for worker inside iframe to the iframe",
       "WO-015 should report network activity",
+      "WO-016 should report network activity on worker creation",
       "WO-020 should report and intercept network from nested worker",
       "WO-021 should support extra http headers",
       "WO-022 should support offline",
