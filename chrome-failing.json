@@ -51,7 +51,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -70,7 +71,6 @@
       "HA-089 should record overridden requests to har",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers",
-      "HA-121 should update and replay har redirect chains",
       "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
@@ -663,6 +663,7 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
+      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
@@ -673,10 +674,11 @@
       "TV-076 should pick locator in iframe",
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
-      "TV-089 canvas disabled title",
+      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
+      " > TV-109 should handle failed snapshots due to dialog",
       "TV-140 should show CORS failure reasons"
     ]
   },
@@ -849,7 +851,7 @@
   },
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
-      "AW-004 should await form-get on click",
+      "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
   },
@@ -1037,8 +1039,7 @@
   "page/page-request-continue.spec.ts": {
     "failing": [
       "RO-080 continue with headers should send fresh cookie from the browser cookie store",
-      "RO-084 continue should drop content-length on redirects",
-      "RO-086 continue should delete headers on redirects"
+      "RO-090 propagate headers cross origin redirect after interception"
     ]
   },
   "page/page-request-fulfill.spec.ts": {
@@ -1070,7 +1071,6 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1086,15 +1086,9 @@
       "page screenshot > SS-020 should allow transparency with webp"
     ]
   },
-  "page/page-set-input-files.spec.ts": {
-    "failing": [
-      "IF-016 should detect mime type"
-    ]
-  },
   "page/page-wait-for-load-state.spec.ts": {
     "failing": [
-      "WA-082 should work with pages that have loaded before being connected to",
-      "WA-088 should work with clicking target=_blank"
+      "WA-082 should work with pages that have loaded before being connected to"
     ]
   },
   "page/page-wait-for-selector-1.spec.ts": {

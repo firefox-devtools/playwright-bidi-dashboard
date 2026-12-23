@@ -144,9 +144,6 @@
     ]
   },
   "library/capabilities.spec.ts": {
-    "failing": [
-      "CA-025 should be able to render avif images"
-    ],
     "skipped": [
       "CA-011 should not crash on showDirectoryPicker",
       "CA-016 webkit should define window.safari"
@@ -219,7 +216,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -249,8 +247,7 @@
       "HA-043 should have connection details for redirects",
       "HA-044 should have connection details for failed requests",
       "HA-045 should return server address directly from response",
-      "HA-046 should return security details directly from response",
-      "HA-113 should store binary content with a textual mime type as base64"
+      "HA-046 should return security details directly from response"
     ],
     "skipped": [
       "HA-058 should support HAR larger than 512MB"
@@ -311,6 +308,11 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
+    ]
+  },
+  "library/page-close.spec.ts": {
+    "failing": [
+      "PA-052 should not treat navigations as new popups"
     ]
   },
   "library/page-event-crash.spec.ts": {
@@ -406,7 +408,6 @@
   },
   "library/trace-viewer.spec.ts": {
     "failing": [
-      "TV-028 should filter network requests by multiple resource types",
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
@@ -741,7 +742,6 @@
   },
   "page/page-network-response.spec.ts": {
     "failing": [
-      "NE-041 should return non-utf8 body even when content-type says utf8",
       "NE-043 should report all headers",
       "NE-049 should report if request was fromServiceWorker"
     ],
@@ -789,6 +789,7 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
+      "page screenshot > SS-027 should work while navigating",
       "page screenshot animations > SS-053 should not capture pseudo element css animation",
       "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
     ],
