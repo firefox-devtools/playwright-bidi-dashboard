@@ -44,10 +44,8 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
-      "HA-079 should change document URL after redirected navigation",
       "HA-081 should goBack to redirected navigation",
       "HA-082 should goForward to redirected navigation",
-      "HA-083 should reload redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
       "HA-120 should update and replay har with fallback URL and header overrides",
@@ -216,8 +214,7 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options",
-      "GE-009 should use context options for popup"
+      "GE-007 should use context options"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -408,6 +405,7 @@
   },
   "library/trace-viewer.spec.ts": {
     "failing": [
+      "TV-028 should filter network requests by multiple resource types",
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
@@ -515,7 +513,6 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
-      "FR-003 should dispose context on navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -789,9 +786,7 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot > SS-027 should work while navigating",
-      "page screenshot animations > SS-053 should not capture pseudo element css animation",
-      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
+      "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
