@@ -51,8 +51,7 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2",
-      "BC-042 dialog event should work with inline script tag"
+      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -197,6 +196,9 @@
     ]
   },
   "library/capabilities.spec.ts": {
+    "failing": [
+      "CA-001 SharedArrayBuffer should work @smoke"
+    ],
     "skipped": [
       "CA-016 webkit should define window.safari"
     ]
@@ -278,7 +280,8 @@
       "CD-054 should not wait for a busy page longer than maxPageAttachTime",
       "CD-055 should work with registered selector engines",
       "CD-056 should respect the test id attribute in strict mode errors",
-      "CD-058 should click in a background page with noDefaults"
+      "CD-058 should click in a background page with noDefaults",
+      "CD-059 should not attribute a child frame request to the main frame when connecting to a busy page"
     ],
     "skipped": [
       "CD-053 should connect when another client inspects a terminated shared worker"
@@ -534,7 +537,7 @@
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
       "MC-008 last emulateMedia wins",
-      "MC-012 should unroute websockets"
+      "MC-013 should remove init scripts upon disconnect"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -591,6 +594,7 @@
   },
   "library/popup.spec.ts": {
     "failing": [
+      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -664,7 +668,6 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
-      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
@@ -752,7 +755,19 @@
       "WM-011 should list declarative tools",
       "WM-012 should scope tools to their frame",
       "WM-013 should call same-name tools in their own frame",
-      "WM-014 should list and call tools in cross-origin and nested frames"
+      "WM-014 should list and call tools in cross-origin and nested frames",
+      "WebMCP events > WM-016 should emit toolsupdated during page load",
+      "WebMCP events > WM-017 should emit toolsupdated without listing tools first",
+      "WebMCP events > WM-018 should emit toolsupdated when a tool is removed",
+      "WebMCP events > WM-019 should track tools registered again under the same name",
+      "WebMCP events > WM-020 should reset tools on navigation without emitting toolsupdated",
+      "WebMCP events > WM-021 should scope events to same-origin frames",
+      "WebMCP events > WM-022 should scope events to cross-origin frames",
+      "WebMCP events > WM-023 should emit toolsupdated for declarative tools",
+      "WebMCP events > WM-024 should emit toolsupdated when declarative tools are removed",
+      "WebMCP events > WM-025 should subscribe only while tool event listeners are present",
+      "WebMCP events > WM-026 should keep events in one frame when another frame removes its listener",
+      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing"
     ]
   },
   "page/elementhandle-click.spec.ts": {
@@ -852,7 +867,6 @@
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
   },
@@ -1074,7 +1088,6 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1088,6 +1101,11 @@
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"
+    ]
+  },
+  "page/page-set-input-files.spec.ts": {
+    "failing": [
+      "IF-016 should detect mime type"
     ]
   },
   "page/page-wait-for-load-state.spec.ts": {

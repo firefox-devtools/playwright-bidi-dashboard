@@ -145,9 +145,6 @@
     ]
   },
   "library/capabilities.spec.ts": {
-    "failing": [
-      "CA-025 should be able to render avif images"
-    ],
     "skipped": [
       "CA-011 should not crash on showDirectoryPicker",
       "CA-016 webkit should define window.safari"
@@ -220,8 +217,7 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options",
-      "GE-009 should use context options for popup"
+      "GE-007 should use context options"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -412,6 +408,7 @@
   },
   "library/trace-viewer.spec.ts": {
     "failing": [
+      "TV-028 should filter network requests by multiple resource types",
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
@@ -479,7 +476,19 @@
       "WM-011 should list declarative tools",
       "WM-012 should scope tools to their frame",
       "WM-013 should call same-name tools in their own frame",
-      "WM-014 should list and call tools in cross-origin and nested frames"
+      "WM-014 should list and call tools in cross-origin and nested frames",
+      "WebMCP events > WM-016 should emit toolsupdated during page load",
+      "WebMCP events > WM-017 should emit toolsupdated without listing tools first",
+      "WebMCP events > WM-018 should emit toolsupdated when a tool is removed",
+      "WebMCP events > WM-019 should track tools registered again under the same name",
+      "WebMCP events > WM-020 should reset tools on navigation without emitting toolsupdated",
+      "WebMCP events > WM-021 should scope events to same-origin frames",
+      "WebMCP events > WM-022 should scope events to cross-origin frames",
+      "WebMCP events > WM-023 should emit toolsupdated for declarative tools",
+      "WebMCP events > WM-024 should emit toolsupdated when declarative tools are removed",
+      "WebMCP events > WM-025 should subscribe only while tool event listeners are present",
+      "WebMCP events > WM-026 should keep events in one frame when another frame removes its listener",
+      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing"
     ]
   },
   "page/elementhandle-click.spec.ts": {
@@ -792,8 +801,9 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot > SS-039 should take fullPage screenshots during navigation",
-      "page screenshot animations > SS-053 should not capture pseudo element css animation"
+      "page screenshot > SS-027 should work while navigating",
+      "page screenshot animations > SS-053 should not capture pseudo element css animation",
+      "page screenshot animations > SS-064 should wait for fonts to load"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
