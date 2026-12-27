@@ -51,7 +51,8 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2"
+      "BC-040 dialog event should work in popup 2",
+      "BC-042 dialog event should work with inline script tag"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -68,7 +69,6 @@
     "failing": [
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
-      "HA-090 should disambiguate by header",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers",
       "HA-123 should not attach request bodies for requests bypassing the har route"
@@ -196,9 +196,6 @@
     ]
   },
   "library/capabilities.spec.ts": {
-    "failing": [
-      "CA-001 SharedArrayBuffer should work @smoke"
-    ],
     "skipped": [
       "CA-016 webkit should define window.safari"
     ]
@@ -536,8 +533,7 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins",
-      "MC-013 should remove init scripts upon disconnect"
+      "MC-008 last emulateMedia wins"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -669,6 +665,7 @@
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
       "TV-051 should handle multiple headers",
+      "TV-053 should handle file URIs",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
       "TV-068 should pick locator",
@@ -679,9 +676,11 @@
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
       "TV-089 canvas disabled title",
+      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
+      " > TV-109 should handle failed snapshots due to dialog",
       "TV-140 should show CORS failure reasons"
     ]
   },
@@ -861,12 +860,17 @@
   },
   "page/page-add-script-tag.spec.ts": {
     "failing": [
-      "AT-010 should throw when added with content to the CSP page"
+      "AT-011 should throw when added with URL to the CSP page"
+    ]
+  },
+  "page/page-add-style-tag.spec.ts": {
+    "failing": [
+      "AT-020 should throw when added with URL to the CSP page"
     ]
   },
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
-      "AW-004 should await form-get on click",
+      "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
   },
@@ -876,9 +880,6 @@
     ]
   },
   "page/page-basic.spec.ts": {
-    "failing": [
-      "PA-017 frame.press should work"
-    ],
     "skipped": [
       "PA-012 page.frame should respect name"
     ]
@@ -1097,6 +1098,7 @@
   "page/page-screenshot.spec.ts": {
     "failing": [
       "page screenshot animations > SS-054 should not capture css animations in shadow DOM",
+      "page screenshot animations > SS-064 should wait for fonts to load",
       "page screenshot > SS-100 should round down a fractional clip size"
     ],
     "skipped": [

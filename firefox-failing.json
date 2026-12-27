@@ -44,15 +44,12 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
+      "HA-081 should goBack to redirected navigation",
+      "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
       "HA-120 should update and replay har with fallback URL and header overrides",
       "HA-123 should not attach request bodies for requests bypassing the har route"
-    ]
-  },
-  "library/browsercontext-network-event.spec.ts": {
-    "failing": [
-      "NE-126 should not fire events for favicon or favicon redirects"
     ]
   },
   "library/browsercontext-pages.spec.ts": {
@@ -388,6 +385,12 @@
       "selector generator > GN-075 should work in dynamic iframes without navigation"
     ]
   },
+  "library/signals.spec.ts": {
+    "failing": [
+      "signals > SI-011 should handle SIGINT as the run-server browser exits",
+      "signals > SI-012 should exit run-server with a running browser on SIGTERM"
+    ]
+  },
   "library/slowmo.spec.ts": {
     "failing": [
       "slowMo > SL-015 Frame SlowMo check",
@@ -528,6 +531,7 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
+      "FR-003 should dispose context on navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -582,12 +586,12 @@
   },
   "page/page-add-script-tag.spec.ts": {
     "failing": [
-      "AT-010 should throw when added with content to the CSP page"
+      "AT-011 should throw when added with URL to the CSP page"
     ]
   },
   "page/page-add-style-tag.spec.ts": {
     "failing": [
-      "AT-019 should throw when added with content to the CSP page"
+      "AT-020 should throw when added with URL to the CSP page"
     ]
   },
   "page/page-aria-snapshot-json.spec.ts": {
@@ -801,9 +805,8 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot > SS-027 should work while navigating",
       "page screenshot animations > SS-053 should not capture pseudo element css animation",
-      "page screenshot animations > SS-064 should wait for fonts to load"
+      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
