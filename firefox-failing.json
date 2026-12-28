@@ -44,7 +44,6 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
-      "HA-081 should goBack to redirected navigation",
       "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
@@ -214,7 +213,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -687,8 +687,7 @@
   "page/page-filechooser.spec.ts": {
     "failing": [
       "FC-004 should emit event for iframe",
-      "FC-020 should be able to reset selected files with empty file list",
-      "user activation > FC-026 should not open file chooser without user activation"
+      "FC-020 should be able to reset selected files with empty file list"
     ]
   },
   "page/page-fill.spec.ts": {
@@ -805,8 +804,7 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot animations > SS-053 should not capture pseudo element css animation",
-      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
+      "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
