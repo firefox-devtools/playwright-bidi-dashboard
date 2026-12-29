@@ -69,6 +69,7 @@
     "failing": [
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
+      "HA-090 should disambiguate by header",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers",
       "HA-123 should not attach request bodies for requests bypassing the har route"
@@ -105,7 +106,6 @@
     "failing": [
       "reuse launch > BC-076 should not cache resources",
       "reuse launch > BC-082 should work with routeWebSocket",
-      "reuse connect > BC-073 should re-add binding after reset",
       "reuse connect > BC-076 should not cache resources",
       "reuse connect > BC-082 should work with routeWebSocket"
     ]
@@ -280,7 +280,8 @@
       "CD-055 should work with registered selector engines",
       "CD-056 should respect the test id attribute in strict mode errors",
       "CD-058 should click in a background page with noDefaults",
-      "CD-059 should not attribute a child frame request to the main frame when connecting to a busy page"
+      "CD-059 should not attribute a child frame request to the main frame when connecting to a busy page",
+      "CD-061 should emit close event on CDPSessions when connectOverCDP disconnects"
     ],
     "skipped": [
       "CD-053 should connect when another client inspects a terminated shared worker"
@@ -381,7 +382,8 @@
       "CD-049 should emit event for each CDP event",
       "CD-050 should emit close event when session is detached",
       "CD-051 should emit close event when page closes",
-      "CD-052 should work with newBrowserCDPSession"
+      "CD-052 should work with newBrowserCDPSession",
+      "CD-060 should emit close event for browser CDP session when browser closes"
     ]
   },
   "library/chromium/tracing.spec.ts": {
@@ -535,7 +537,8 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins"
+      "MC-008 last emulateMedia wins",
+      "MC-013 should remove init scripts upon disconnect"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -592,6 +595,7 @@
   },
   "library/popup.spec.ts": {
     "failing": [
+      "PO-014 should inherit user agent from browser context @smoke",
       "PO-015 should respect routes from browser context",
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
@@ -686,7 +690,6 @@
   },
   "library/tracing.spec.ts": {
     "failing": [
-      "TR-001 should collect trace with resources, but no js",
       "TR-042 should save trace while a WebSocket keeps streaming frames"
     ],
     "skipped": [
@@ -869,10 +872,16 @@
       "AT-020 should throw when added with URL to the CSP page"
     ]
   },
+  "page/page-aria-snapshot-ai.spec.ts": {
+    "failing": [
+      "AR-181 should snapshot a lazy iframe before and after it loads"
+    ]
+  },
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
       "AW-004 should await form-get on click",
-      "AW-005 should await form-post on click"
+      "AW-005 should await form-post on click",
+      "AW-009 should work with goto following click"
     ]
   },
   "page/page-autowaiting-no-hang.spec.ts": {
@@ -939,7 +948,8 @@
   },
   "page/page-event-console.spec.ts": {
     "failing": [
-      "CM-008 should trigger correct Log"
+      "CM-008 should trigger correct Log",
+      "CM-022 should keep console arguments with a console text listener"
     ]
   },
   "page/page-event-network.spec.ts": {
@@ -1061,7 +1071,8 @@
   },
   "page/page-request-continue.spec.ts": {
     "failing": [
-      "RO-080 continue with headers should send fresh cookie from the browser cookie store"
+      "RO-080 continue with headers should send fresh cookie from the browser cookie store",
+      "RO-084 continue should drop content-length on redirects"
     ]
   },
   "page/page-request-fulfill.spec.ts": {
@@ -1093,7 +1104,6 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1107,6 +1117,11 @@
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"
+    ]
+  },
+  "page/page-set-input-files.spec.ts": {
+    "failing": [
+      "IF-016 should detect mime type"
     ]
   },
   "page/page-wait-for-load-state.spec.ts": {
@@ -1144,7 +1159,9 @@
       "WO-022 should support offline",
       "WO-023 should resolve worker script allHeaders in main frame",
       "WO-024 should resolve worker script allHeaders in iframe",
-      "WO-025 should resolve worker script allHeaders in nested worker inside iframe"
+      "WO-025 should resolve worker script allHeaders in nested worker inside iframe",
+      "WO-033 should report worker console text on page and context",
+      "WO-034 should keep reporting worker console logs after another listener is removed"
     ],
     "skipped": [
       "WO-018 should report worker script as network request after redirect"

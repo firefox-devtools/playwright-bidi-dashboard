@@ -51,6 +51,11 @@
       "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
+  "library/browsercontext-network-event.spec.ts": {
+    "failing": [
+      "NE-144 should not wait for navigation after background cache revalidation"
+    ]
+  },
   "library/browsercontext-pages.spec.ts": {
     "failing": [
       "BC-053 frame.focus should work multiple times",
@@ -385,12 +390,6 @@
       "selector generator > GN-075 should work in dynamic iframes without navigation"
     ]
   },
-  "library/signals.spec.ts": {
-    "failing": [
-      "signals > SI-011 should handle SIGINT as the run-server browser exits",
-      "signals > SI-012 should exit run-server with a running browser on SIGTERM"
-    ]
-  },
   "library/slowmo.spec.ts": {
     "failing": [
       "slowMo > SL-015 Frame SlowMo check",
@@ -532,6 +531,7 @@
   "page/frame-evaluate.spec.ts": {
     "failing": [
       "FR-003 should dispose context on navigation",
+      "FR-004 should dispose context on cross-origin navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -592,6 +592,11 @@
   "page/page-add-style-tag.spec.ts": {
     "failing": [
       "AT-020 should throw when added with URL to the CSP page"
+    ]
+  },
+  "page/page-aria-snapshot-ai.spec.ts": {
+    "skipped": [
+      "AR-182 should wait for an iframe that is still loading"
     ]
   },
   "page/page-aria-snapshot-json.spec.ts": {
@@ -662,7 +667,8 @@
   },
   "page/page-event-console.spec.ts": {
     "failing": [
-      "CM-008 should trigger correct Log"
+      "CM-008 should trigger correct Log",
+      "CM-022 should keep console arguments with a console text listener"
     ]
   },
   "page/page-event-network.spec.ts": {
@@ -687,7 +693,8 @@
   "page/page-filechooser.spec.ts": {
     "failing": [
       "FC-004 should emit event for iframe",
-      "FC-020 should be able to reset selected files with empty file list"
+      "FC-020 should be able to reset selected files with empty file list",
+      "user activation > FC-026 should not open file chooser without user activation"
     ]
   },
   "page/page-fill.spec.ts": {
@@ -839,7 +846,9 @@
       "WO-014 should attribute network activity for worker inside iframe to the iframe",
       "WO-015 should report network activity",
       "WO-020 should report and intercept network from nested worker",
-      "WO-021 should support extra http headers"
+      "WO-021 should support extra http headers",
+      "WO-033 should report worker console text on page and context",
+      "WO-034 should keep reporting worker console logs after another listener is removed"
     ],
     "skipped": [
       "WO-022 should support offline",
