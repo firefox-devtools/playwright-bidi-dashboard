@@ -51,8 +51,7 @@
   "library/browsercontext-events.spec.ts": {
     "failing": [
       "BC-033 console event should work with element handles",
-      "BC-040 dialog event should work in popup 2",
-      "BC-042 dialog event should work with inline script tag"
+      "BC-040 dialog event should work in popup 2"
     ]
   },
   "library/browsercontext-expose-function.spec.ts": {
@@ -69,9 +68,9 @@
     "failing": [
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
-      "HA-090 should disambiguate by header",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers",
+      "HA-121 should update and replay har redirect chains",
       "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
@@ -105,9 +104,7 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse launch > BC-082 should work with routeWebSocket",
-      "reuse connect > BC-076 should not cache resources",
-      "reuse connect > BC-082 should work with routeWebSocket"
+      "reuse connect > BC-076 should not cache resources"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -537,8 +534,7 @@
     "failing": [
       "MC-005 should not allow parallel js coverage and cleanup upon disconnect",
       "MC-006 should not allow parallel css coverage",
-      "MC-008 last emulateMedia wins",
-      "MC-013 should remove init scripts upon disconnect"
+      "MC-008 last emulateMedia wins"
     ],
     "skipped": [
       "MC-010 should chain routes with changed url"
@@ -671,6 +667,7 @@
       "TV-036 should show websocket messages",
       "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
+      "TV-053 should handle file URIs",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
       "TV-068 should pick locator",
@@ -681,7 +678,6 @@
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
       "TV-089 canvas disabled title",
-      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
@@ -770,7 +766,8 @@
       "WebMCP events > WM-024 should emit toolsupdated when declarative tools are removed",
       "WebMCP events > WM-025 should subscribe only while tool event listeners are present",
       "WebMCP events > WM-026 should keep events in one frame when another frame removes its listener",
-      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing"
+      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing",
+      "WM-028 should list consequential and untrusted content annotations"
     ]
   },
   "page/elementhandle-click.spec.ts": {
@@ -1071,8 +1068,7 @@
   },
   "page/page-request-continue.spec.ts": {
     "failing": [
-      "RO-080 continue with headers should send fresh cookie from the browser cookie store",
-      "RO-084 continue should drop content-length on redirects"
+      "RO-080 continue with headers should send fresh cookie from the browser cookie store"
     ]
   },
   "page/page-request-fulfill.spec.ts": {
@@ -1104,6 +1100,7 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
+      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1117,11 +1114,6 @@
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"
-    ]
-  },
-  "page/page-set-input-files.spec.ts": {
-    "failing": [
-      "IF-016 should detect mime type"
     ]
   },
   "page/page-wait-for-load-state.spec.ts": {

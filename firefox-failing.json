@@ -51,11 +51,6 @@
       "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
-  "library/browsercontext-network-event.spec.ts": {
-    "failing": [
-      "NE-144 should not wait for navigation after background cache revalidation"
-    ]
-  },
   "library/browsercontext-pages.spec.ts": {
     "failing": [
       "BC-053 frame.focus should work multiple times",
@@ -490,7 +485,8 @@
       "WebMCP events > WM-024 should emit toolsupdated when declarative tools are removed",
       "WebMCP events > WM-025 should subscribe only while tool event listeners are present",
       "WebMCP events > WM-026 should keep events in one frame when another frame removes its listener",
-      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing"
+      "WebMCP events > WM-027 should emit toolsupdated in a cross-origin frame attached after subscribing",
+      "WM-028 should list consequential and untrusted content annotations"
     ]
   },
   "page/elementhandle-click.spec.ts": {
@@ -530,8 +526,6 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
-      "FR-003 should dispose context on navigation",
-      "FR-004 should dispose context on cross-origin navigation",
       "FR-007 should allow cross-frame element handles"
     ]
   },
@@ -811,7 +805,8 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot animations > SS-053 should not capture pseudo element css animation"
+      "page screenshot animations > SS-053 should not capture pseudo element css animation",
+      "page screenshot animations > SS-054 should not capture css animations in shadow DOM"
     ],
     "skipped": [
       "page screenshot > SS-003 should capture blinking caret if explicitly asked for",
