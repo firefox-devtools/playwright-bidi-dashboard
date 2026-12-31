@@ -70,7 +70,6 @@
       "HA-089 should record overridden requests to har",
       "HA-093 should record single set-cookie headers",
       "HA-094 should record multiple set-cookie headers",
-      "HA-121 should update and replay har redirect chains",
       "HA-123 should not attach request bodies for requests bypassing the har route"
     ]
   },
@@ -104,7 +103,8 @@
   "library/browsercontext-reuse.spec.ts": {
     "failing": [
       "reuse launch > BC-076 should not cache resources",
-      "reuse connect > BC-076 should not cache resources"
+      "reuse connect > BC-076 should not cache resources",
+      "reuse connect > BC-082 should work with routeWebSocket"
     ]
   },
   "library/browsercontext-route.spec.ts": {
@@ -357,7 +357,9 @@
       "OO-024 should be able to click in iframe",
       "OO-025 should not throw on exposeFunction when oopif detaches",
       "OO-027 should navigate a local frame to oopif with frame.goto",
-      "OO-031 should preserve replacement oopif sessions during old-session cleanup"
+      "OO-031 should preserve replacement oopif sessions during old-session cleanup",
+      "OO-032 should detach a frame that was removed right after remote to local transition",
+      "OO-033 should navigate a frame right after remote to local transition"
     ],
     "skipped": [
       "OO-006 should get the proper viewport"
@@ -561,7 +563,6 @@
     "failing": [
       "ER-014 should emit crash event when page crashes",
       "ER-015 should throw on any action after page crashes",
-      "ER-016 expect should not hang when page crashed",
       "ER-017 should cancel waitForEvent when page crashes",
       "ER-018 should cancel navigation when page crashes",
       "ER-019 should be able to close context when page crashes",
@@ -596,7 +597,8 @@
       "PO-019 should inherit touch support from browser context",
       "PO-021 should use viewport size from window features",
       "PO-024 BrowserContext.addInitScript should apply to a cross-process popup",
-      "PO-027 should not throttle rAF in the opener page"
+      "PO-027 should not throttle rAF in the opener page",
+      "PO-028 should not throw when click closes popup"
     ],
     "skipped": [
       "PO-029 should load subresources of an about:blank popup when the opener has routes"
@@ -665,9 +667,7 @@
       "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
-      "TV-038 should popup snapshot",
       "TV-051 should handle multiple headers",
-      "TV-053 should handle file URIs",
       "TV-057 should highlight target elements",
       "TV-058 should highlight target element in shadow dom",
       "TV-068 should pick locator",
@@ -678,6 +678,7 @@
       "TV-077 should highlight locator in iframe while typing",
       "TV-087 should not leak recorders",
       "TV-089 canvas disabled title",
+      "TV-090 canvas clipping",
       "TV-097 should reflect system color scheme changes in document theme",
       "TV-099 should display aria mode",
       "TV-111 should not navigate on anchor clicks",
@@ -876,7 +877,6 @@
   },
   "page/page-autowaiting-basic.spec.ts": {
     "failing": [
-      "AW-004 should await form-get on click",
       "AW-005 should await form-post on click",
       "AW-009 should work with goto following click"
     ]
@@ -945,8 +945,7 @@
   },
   "page/page-event-console.spec.ts": {
     "failing": [
-      "CM-008 should trigger correct Log",
-      "CM-022 should keep console arguments with a console text listener"
+      "CM-008 should trigger correct Log"
     ]
   },
   "page/page-event-network.spec.ts": {
@@ -1100,7 +1099,6 @@
   "page/page-route.spec.ts": {
     "failing": [
       "RO-016 should be abortable with custom error codes",
-      "RO-022 should work with redirects for subresources",
       "RO-054 should intercept when postData is more than 1MB"
     ],
     "skipped": [
@@ -1114,6 +1112,11 @@
     ],
     "skipped": [
       "page screenshot > SS-020 should allow transparency with webp"
+    ]
+  },
+  "page/page-set-input-files.spec.ts": {
+    "failing": [
+      "IF-016 should detect mime type"
     ]
   },
   "page/page-wait-for-load-state.spec.ts": {
@@ -1151,9 +1154,7 @@
       "WO-022 should support offline",
       "WO-023 should resolve worker script allHeaders in main frame",
       "WO-024 should resolve worker script allHeaders in iframe",
-      "WO-025 should resolve worker script allHeaders in nested worker inside iframe",
-      "WO-033 should report worker console text on page and context",
-      "WO-034 should keep reporting worker console logs after another listener is removed"
+      "WO-025 should resolve worker script allHeaders in nested worker inside iframe"
     ],
     "skipped": [
       "WO-018 should report worker script as network request after redirect"
