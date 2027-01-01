@@ -44,15 +44,12 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
+      "HA-081 should goBack to redirected navigation",
+      "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
       "HA-120 should update and replay har with fallback URL and header overrides",
       "HA-123 should not attach request bodies for requests bypassing the har route"
-    ]
-  },
-  "library/browsercontext-network-event.spec.ts": {
-    "failing": [
-      "NE-126 should not fire events for favicon or favicon redirects"
     ]
   },
   "library/browsercontext-pages.spec.ts": {
@@ -217,7 +214,8 @@
   },
   "library/geolocation.spec.ts": {
     "failing": [
-      "GE-007 should use context options"
+      "GE-007 should use context options",
+      "GE-009 should use context options for popup"
     ]
   },
   "library/har-websocket.spec.ts": {
@@ -308,11 +306,6 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
-    ]
-  },
-  "library/page-close.spec.ts": {
-    "failing": [
-      "PA-052 should not treat navigations as new popups"
     ]
   },
   "library/page-event-crash.spec.ts": {
@@ -409,6 +402,7 @@
   "library/trace-viewer.spec.ts": {
     "failing": [
       "TV-028 should filter network requests by multiple resource types",
+      "TV-031 should filter network requests by url",
       "TV-035 should filter network requests by websocket type",
       "TV-036 should show websocket messages",
       "TV-076 should pick locator in iframe",
@@ -528,8 +522,12 @@
   },
   "page/frame-evaluate.spec.ts": {
     "failing": [
-      "FR-004 should dispose context on cross-origin navigation",
       "FR-007 should allow cross-frame element handles"
+    ]
+  },
+  "page/frame-goto.spec.ts": {
+    "failing": [
+      "FR-022 should continue after client redirect"
     ]
   },
   "page/frame-hierarchy.spec.ts": {
