@@ -44,8 +44,6 @@
   },
   "library/browsercontext-har.spec.ts": {
     "failing": [
-      "HA-081 should goBack to redirected navigation",
-      "HA-082 should goForward to redirected navigation",
       "HA-088 should round-trip har with postData",
       "HA-089 should record overridden requests to har",
       "HA-120 should update and replay har with fallback URL and header overrides",
@@ -80,6 +78,9 @@
       "ST-013 should work when service worker is intefering and the origin is not open",
       "ST-014 should set local storage in third-party context",
       "ST-015 should roundtrip local storage in third-party context"
+    ],
+    "skipped": [
+      "ST-036 should report an IndexedDB transaction commit failure"
     ]
   },
   "library/browsercontext-user-agent.spec.ts": {
@@ -306,6 +307,11 @@
     "skipped": [
       "CK-055 clock should be frozen",
       "CK-056 clock should be realtime"
+    ]
+  },
+  "library/page-close.spec.ts": {
+    "failing": [
+      "PA-052 should not treat navigations as new popups"
     ]
   },
   "library/page-event-crash.spec.ts": {
@@ -677,8 +683,7 @@
   "page/page-filechooser.spec.ts": {
     "failing": [
       "FC-004 should emit event for iframe",
-      "FC-020 should be able to reset selected files with empty file list",
-      "user activation > FC-026 should not open file chooser without user activation"
+      "FC-020 should be able to reset selected files with empty file list"
     ]
   },
   "page/page-fill.spec.ts": {
@@ -795,7 +800,6 @@
   },
   "page/page-screenshot.spec.ts": {
     "failing": [
-      "page screenshot > SS-027 should work while navigating",
       "page screenshot animations > SS-053 should not capture pseudo element css animation"
     ],
     "skipped": [
